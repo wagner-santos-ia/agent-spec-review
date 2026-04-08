@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-spec-review"
+version = "0.1.0"
+description = "Orchestrate Claude, Codex, and Gemini through blind peer review to produce battle-tested technical specifications"
+license = {text = "MIT"}
+keywords = ["multi-agent", "llm", "specification", "blind-review", "claude", "codex", "gemini", "ai-review"]
+requires-python = ">=3.11"
+dependencies = [
+    "typer>=0.12.0",
+    "jinja2>=3.1.0",
+    "rich>=13.0.0",
+    "fastapi>=0.100.0",
+    "uvicorn>=0.20.0",
+]
+
+[project.scripts]
+sdd = "sdd.cli:main"
+sdd-web = "sdd.web:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sdd = ["static/*.html", "templates/*.j2"]
